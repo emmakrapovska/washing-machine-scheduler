@@ -2,6 +2,6 @@ package mk.ukim.finki.washingmachineapp.models.exception;
 
 public class BookingNotFoundException extends RuntimeException {
     public BookingNotFoundException(Long id) {
-        super("Rezervacijata so id=" + id + " ne postoi");
+        super("Booking with id=" + id + " does not exist");
     }
 }

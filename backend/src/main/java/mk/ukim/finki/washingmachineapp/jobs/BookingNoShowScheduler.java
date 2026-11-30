@@ -23,7 +23,7 @@ public class BookingNoShowScheduler {
         List<Booking> canceled = bookingService.cancelNoShowBookings();
 
         if (!canceled.isEmpty()) {
-            log.info("Avtomatski otkazhani {} rezervacii poradi nepotvrdeno", canceled.size());
+            log.info("Automatically canceled {} unconfirmed bookings", canceled.size());
         }
     }
 }

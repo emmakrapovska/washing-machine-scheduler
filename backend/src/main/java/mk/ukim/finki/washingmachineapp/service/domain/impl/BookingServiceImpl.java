@@ -43,7 +43,7 @@ public class BookingServiceImpl implements BookingService {
     @Override
     @Transactional
     public Booking create(Machine machine, Student student, LocalDateTime startTime) {
-        if (machine.getStatus() == MachineStatus.NEISPRAVNA) {
+        if (machine.getStatus() == MachineStatus.OUT_OF_ORDER) {
             throw new MachineNotOperationalException(machine.getId());
         }
 

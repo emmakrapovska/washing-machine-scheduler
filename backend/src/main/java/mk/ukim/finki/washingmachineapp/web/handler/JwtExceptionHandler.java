@@ -14,12 +14,12 @@ public class JwtExceptionHandler {
     @ExceptionHandler(ExpiredJwtException.class)
     public ResponseEntity<ApiError> handleExpired(ExpiredJwtException exception) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                .body(ApiError.of(HttpStatus.UNAUTHORIZED, "Tokenot e istechen"));
+                .body(ApiError.of(HttpStatus.UNAUTHORIZED, "Token has expired"));
     }
 
     @ExceptionHandler(JwtException.class)
     public ResponseEntity<ApiError> handleInvalid(JwtException exception) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                .body(ApiError.of(HttpStatus.UNAUTHORIZED, "Nevaliden token"));
+                .body(ApiError.of(HttpStatus.UNAUTHORIZED, "Invalid token"));
     }
 }

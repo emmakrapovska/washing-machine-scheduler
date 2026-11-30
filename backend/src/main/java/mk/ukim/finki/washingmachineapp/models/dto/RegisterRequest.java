@@ -9,7 +9,7 @@ import mk.ukim.finki.washingmachineapp.models.enums.Role;
 public record RegisterRequest(
         @NotBlank String username,
         @NotBlank @Email String email,
-        @NotBlank @Size(min = 8, message = "Lozinkata mora da ima najmalku 8 karakteri") String password,
+        @NotBlank @Size(min = 8, message = "Password must be at least 8 characters long") String password,
         @NotBlank String name,
         @NotBlank String roomNumber
 ) {

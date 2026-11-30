@@ -55,7 +55,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserDetails loadUserByUsername(String username) {
         User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new UsernameNotFoundException("Korisnikot " + username + " ne postoi"));
+                .orElseThrow(() -> new UsernameNotFoundException("User " + username + " does not exist"));
 
         return org.springframework.security.core.userdetails.User
                 .withUsername(user.getUsername())

@@ -22,10 +22,16 @@ public class JwtHelper {
     private long expirationMs;
 
     public String generateToken(User user) {
-        return Jwts.builder()
+        var builder = Jwts.builder()
                 .setSubject(user.getUsername())
                 .claim("role", user.getRole().name())
-                .claim("userId", user.getId())
+                .claim("userId", user.getId());
+
+        if (user.getStudent() != null) {
+            builder.claim("studentId", user.getStudent().getId());
+        }
+
+        return builder
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + expirationMs))
                 .signWith(getSigningKey(), SignatureAlgorithm.HS256)
